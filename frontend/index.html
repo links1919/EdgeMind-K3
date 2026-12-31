@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EdgeMind K3 · 本地工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#0c715b"/>
+      <path d="M7 13 18 7l11 6-11 6z" fill="#b8f399"/>
+      <path d="m7 18 11 6 11-6M7 23l11 6 11-6" stroke="white" stroke-width="2" fill="none"/>
+    </svg>
+    EdgeMind <b>K3</b>
+  </div>
+  <span id="status" role="status">正在连接</span>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><strong>LOCAL WORKSPACE</strong><h1>个人知识库</h1>
+      <p id="library">正在读取本地笔记…</p></div>
+    <svg viewBox="0 0 320 150" class="art" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="#79ad95"/>
+        </pattern>
+        <g id="plane" stroke-linejoin="round">
+          <path d="M75 68 155 30 235 68v8l-80 39-80-39z" fill="#238369" stroke="#146954"/>
+          <path d="m75 68 80-39 80 39-80 39z" fill="currentColor" stroke="#146954"/>
+        </g>
+      </defs>
+      <rect width="320" height="150" fill="url(#dots)" opacity=".46"/>
+      <g stroke="#56a68e" fill="none" stroke-width="1.5">
+        <path d="M10 47h40l42 20M36 110h26l45-21M195 63l46-22h53M212 95l36 18h27"/>
+        <circle cx="10" cy="47" r="3"/><circle cx="36" cy="110" r="3"/>
+        <circle cx="294" cy="41" r="3"/><circle cx="275" cy="113" r="3"/>
+      </g>
+      <use href="#plane" y="25" color="#a1dbc3"/>
+      <use href="#plane" y="3" color="#e0f6e9"/>
+      <use href="#plane" y="-18" color="#f9fff6"/>
+      <path d="m111 50 44-22 44 22-44 22z" fill="#0f705b"/>
+      <path d="m131 50 24-12 24 12-24 12z" fill="#c4f69d"/>
+      <path d="m125 104-35-17m35 39-35-17" stroke="#b6ffb1" stroke-width="3" stroke-dasharray="3 4"/>
+    </svg>
+  </section>
+  <div class="grid">
+    <div>
+      <form class="panel" id="search">
+        <div class="row"><h2>检索笔记</h2><label>返回条数
+          <select id="limit"><option>1</option><option selected>3</option><option>5</option><option>10</option></select>
+        </label></div>
+        <div class="field">
+          <input aria-label="检索内容" id="question" maxlength="500" required placeholder="输入关键词或问题…" autocomplete="off">
+          <button id="submit" type="submit">检索 <span>↗</span></button>
+        </div>
+        <div id="examples" hidden><small>试一试</small>
+          <button type="button">迁移到 NVMe 前要做什么？</button>
+          <button type="button">首字延迟怎么测？</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="generate" disabled> 使用本机模型整理答案</label>
+      </form>
+      <section aria-live="polite">
+        <div id="answer" hidden class="panel"></div>
+        <div class="row results"><h2>原文出处</h2><small id="count"></small></div>
+        <div id="hits"><p class="empty">检索后，这里会显示命中片段、文件名和行号。</p></div>
+      </section>
+    </div>
+    <aside class="panel">
+      <div class="row"><h2>系统概览</h2><button id="refresh" type="button">↻ 刷新</button></div>
+      <dl>
+        <dt>操作系统</dt><dd id="os">—</dd>
+        <dt>处理器架构</dt><dd id="arch">—</dd>
+        <dt>逻辑处理器</dt><dd id="cpus">—</dd>
+        <dt>Python</dt><dd id="python">—</dd>
+        <dt>RISC-V</dt><dd id="riscv">—</dd>
+      </dl>
+      <div class="resources">
+        <label>已用内存 <span id="ram"></span><progress id="ram-bar" max="100"></progress></label>
+        <label>项目分区已用 <span id="disk"></span><progress id="disk-bar" max="100"></progress></label>
+      </div>
+      <h2>本机模型</h2><p id="model">读取配置中…</p>
+      <details><summary>如何启用模型问答？</summary>
+        启动本机 llama-server，在启动工作台前设置 EDGEMIND_MODEL 为模型别名。默认模型端口为 8080，可用 EDGEMIND_MODEL_PORT 调整。勾选问答后，问题和命中片段才会发送给本机服务。
+      </details>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

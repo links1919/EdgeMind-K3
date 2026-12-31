@@ -1,10 +1,14 @@
 # EdgeMind K3
 
+[English](README_EN.md) · [系统架构图](docs/architecture.md) · [开发路线图](ROADMAP.md) · [MIT 许可证](LICENSE)
+
 面向 **SpacemiT K3** 的本地个人 AI 计算中枢。第一个使用场景是查自己的实验笔记。输入一个问题，先看到相关原文和行号，再按需交给本机模型整理答案。整个流程可以在断网环境下运行。
 
-**当前进度**　已在 PC 上验证中英文检索和来源定位，用本机模拟服务测试了问答接口。K3 上的 Qwen 推理、内存占用和功耗均待实测。
+**当前进度**　已在 PC 上验证命令行、FastAPI 工作台、来源定位和系统信息采集，用本机模拟服务测试了问答接口。K3 上的 Qwen 推理、硬件加速、内存占用和功耗均待实测。
 
-[运行示例](#运行示例) · [接入本地模型](#接入本地模型) · [K3 验证计划](docs/k3-validation.md) · [示例笔记](examples/notes)
+![工作台中 NVMe 检索的原文出处和系统概览](docs/dashboard.png)
+
+图中检索结果来自[示例笔记](examples/notes)，右侧硬件信息使用演示值。实际运行时显示本机数据。
 
 ## 运行示例
 
@@ -28,8 +32,27 @@ python edgemind.py "迁移到 NVMe 前要做什么？" -k 1
 ```bash
 python edgemind.py "首字延迟怎么测？"
 python edgemind.py "模型无法加载" --docs examples/notes -k 2
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p "test_edgemind.py" -v
 ```
+
+## 启动 Web 工作台
+
+在已激活的 Python 虚拟环境中运行以下命令。首次安装和 Windows 操作步骤见[部署说明](docs/deployment.md)。
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/check_env.py --require-web
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+打开 <http://127.0.0.1:8000>，点击示例问题即可查看出处。工作台支持调整检索条数、切换本机问答、刷新内存与磁盘用量。仅供可信机器本地使用，无登录验证。
+
+| 目录 | 功能 |
+| --- | --- |
+| [backend](backend) / [frontend](frontend) | FastAPI 接口与无需构建的本地页面 |
+| [scripts](scripts) / [benchmarks](benchmarks) | RISC-V 运行环境检测、系统资源采集 |
+| [tests](tests) | 检索、回环模型接口和 Web 测试，完整测试需安装 `requirements-dev.txt` |
+| [docs](docs) | [硬件选型](docs/hardware.md)、[部署复现](docs/deployment.md)、[基准测试方案](docs/benchmark-plan.md) |
 
 ## 接入本地模型
 
@@ -45,7 +68,7 @@ llama-server -m models/qwen.gguf --alias qwen-local --host 127.0.0.1 --port 8080
 python edgemind.py "首字延迟怎么测？" --ask qwen-local
 ```
 
-程序始终先打印检索到的原文。指定 `--ask` 且有匹配时，程序才会向 `127.0.0.1` 的 `/v1/chat/completions` 发送问题和编号片段，默认端口为 8080。请使用自己信任的本机服务。模型可能引用错误，核对时以程序打印的文件和行号为准。
+命令行会先打印原文。工作台需在启动前将环境变量 `EDGEMIND_MODEL` 设为 `qwen-local`。只有指定 `--ask` 或勾选模型问答并且命中原文时，程序才会向 `127.0.0.1` 的 `/v1/chat/completions` 发送问题和编号片段，默认端口为 8080。请使用自己信任的本机服务，并按原文核对模型引用。
 
 ## 原型如何工作
 
@@ -66,4 +89,4 @@ python edgemind.py "首字延迟怎么测？" --ask qwen-local
 | 第 4–5 周 | 向量检索能否找回同义改写的问题？ | 带出处的评测集、检索对比表 |
 | 第 6 周 | 断网后能否稳定完成文件检索和问答？ | 复现文档、演示视频和已知限制 |
 
-后续再扩展到 AI NAS 和本地智能体。先让智能体输出文件分类建议与变更预览，保留人工确认步骤。详细实验条件见 [K3 验证计划](docs/k3-validation.md)。
+后续再扩展到 AI NAS 和本地智能体。先让智能体输出文件分类建议与变更预览，保留人工确认步骤。详细实验条件见 [K3 验证计划](docs/benchmark-plan.md)。

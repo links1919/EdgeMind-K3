@@ -1,0 +1,68 @@
+* { box-sizing: border-box }
+body { margin:0; background:#f6f8f7; color:#172f2a; font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif }
+.wrap { width:min(1110px,92%); margin:auto }
+header { background:white; border-bottom:1px solid #e0e7e2 }
+.bar,.row,.brand,.hero,.field,.toggle { display:flex; align-items:center; justify-content:space-between }
+.bar { height:72px }
+.brand { font-size:22px; font-weight:700; letter-spacing:-.8px; gap:9px }
+.brand b { font:600 13px monospace; color:#176951; background:#e4f5ed; border-radius:5px; padding:3px 6px }
+#status,small,label,dt,summary { color:#60716b; font-size:14px }
+#status::before { content:""; display:inline-block; height:8px; width:8px; border-radius:50%; background:#d99d40; margin-right:9px }
+#status.ok::before { background:#18a775; box-shadow:0 0 0 4px #e0f5e9 }
+.hero { margin:28px 0 22px; padding:0 36px; min-height:165px; border-radius:20px; background:linear-gradient(115deg,#e2f3ec,#e8f6da); overflow:hidden }
+.art { width:32%; margin-right:3% }
+strong { font:700 12px monospace; color:#11694f; letter-spacing:2px }
+h1,h2,p,dd { margin:0 }
+h1 { font-size:34px; letter-spacing:1px; margin:3px 0 }
+h2 { font-size:18px; font-weight:650 }
+.hero p { color:#416657 }
+.grid { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr); gap:22px; align-items:start; margin-bottom:50px }
+.panel,.hit,.empty { background:white; border:1px solid #dfe7e2; border-radius:17px; padding:24px; box-shadow:0 3px 8px #23482f03 }
+button,select,input { font:inherit; color:inherit }
+button,select { cursor:pointer; border:0; background:transparent; border-radius:8px }
+button { color:#08674e; font-size:14px }
+button:hover { background:#edf6ef }
+button:disabled { opacity:.55; cursor:wait }
+select { margin-left:4px; padding:3px 6px; border:1px solid #d7e3dc }
+.field { margin:19px 0 12px; border:1px solid #aacdbd; padding:6px; border-radius:12px; gap:6px }
+.field:focus-within { box-shadow:0 0 0 3px #e5f7ef; border-color:#24846c }
+#question { border:0; padding:8px; outline:none; flex:1; font-size:16px; min-width:0 }
+#submit { background:#0a735a; color:white; padding:9px 17px; white-space:nowrap }
+#submit:hover { background:#095040 }
+#submit span { margin-left:8px }
+#examples button { padding:4px 8px; margin:3px 0; background:#f3f7f5; font-size:13px }
+#examples button:hover { background:#e0f3e8 }
+#examples small { margin-right:6px }
+.toggle { justify-content:flex-start; gap:7px; margin-top:18px }
+input[type=checkbox] { accent-color:#10725d; width:16px; height:16px; margin:0 }
+.results { margin:23px 2px 12px }
+.hit,.empty { margin-bottom:12px; padding:18px 23px; overflow-wrap:anywhere }
+.hit b { font:600 14px monospace; color:#0a7659 }
+.hit p,#answer p { margin-top:10px; line-height:1.8; white-space:pre-wrap }
+.empty { color:#63736e; padding:30px 20px; text-align:center }
+#answer { margin-top:18px; overflow-wrap:anywhere; background:#edf7ed }
+dl { display:grid; grid-template-columns:auto 1fr; gap:11px; margin:20px 0 }
+dd { text-align:right; font:14px/1.6 monospace; overflow-wrap:anywhere }
+.resources { padding:18px 0; margin-bottom:18px; border-block:1px solid #e2ebe7 }
+.resources label { display:block }
+.resources label+label { margin-top:15px }
+.resources span { float:right; font:13px/1.65 monospace; color:#264c40 }
+progress { display:block; width:100%; height:7px; margin-top:7px; border:0; border-radius:6px; overflow:hidden; accent-color:#1a9a78 }
+progress::-webkit-progress-bar { background:#e6eeeb }
+progress::-webkit-progress-value { background:#1a9a78; border-radius:6px }
+#model,details { margin-top:8px; color:#61716d; font-size:14px; overflow-wrap:anywhere }
+summary { color:#13725a; cursor:pointer }
+@media(max-width:850px) {
+ .grid { grid-template-columns:minmax(0,1fr) }
+ .hero { padding:18px; min-height:140px; margin:18px 0 }
+ .art { margin:0 }
+ .panel,.hit { padding:18px }
+}
+@media(max-width:550px) {
+ .art,#submit span { display:none }
+ h1 { font-size:28px }
+ .bar { height:62px }
+ .brand { font-size:18px }
+ #submit { padding:9px 13px }
+ #examples button { display:block }
+}
